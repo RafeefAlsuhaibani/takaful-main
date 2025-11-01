@@ -27,7 +27,12 @@ import {
   Check,
   AlertCircle,
   Info,
+<<<<<<< HEAD
   CheckCircle2
+=======
+  CheckCircle2 ,
+  Rocket
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -68,6 +73,10 @@ const iconMap: Record<string, LucideIcon> = {
   AlertCircle,
   Info,
   CheckCircle2,
+<<<<<<< HEAD
+=======
+  Rocket,
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
 };
 
 export default function Icon({ name, className = '', size = 24, style }: IconProps) {

@@ -1,5 +1,9 @@
 import { useState, type KeyboardEvent } from 'react';
 import { X } from 'lucide-react';
+<<<<<<< HEAD
+=======
+import { sanitizeInput } from '../../utils/sanitize';
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
 
 interface TagInputProps {
   label?: string;
@@ -27,9 +31,16 @@ export default function TagInput({
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && inputValue.trim()) {
       e.preventDefault();
+<<<<<<< HEAD
       const newTag = inputValue.trim();
       if (!tags.includes(newTag)) {
         onTagsChange([...tags, newTag]);
+=======
+      // FIX: Sanitize tag input before adding
+      const sanitizedTag = sanitizeInput(inputValue.trim());
+      if (sanitizedTag && !tags.includes(sanitizedTag)) {
+        onTagsChange([...tags, sanitizedTag]);
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
       }
       setInputValue('');
     }

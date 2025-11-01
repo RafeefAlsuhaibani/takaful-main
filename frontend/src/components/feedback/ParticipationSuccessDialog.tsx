@@ -131,4 +131,7 @@ export default function ParticipationSuccessDialog({
     document.body
   );
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a

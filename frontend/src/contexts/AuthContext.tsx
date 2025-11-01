@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 // src/contexts/AuthContext.tsx
+=======
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 
@@ -18,15 +21,24 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const useAuth = () => {
+<<<<<<< HEAD
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error('useAuth must be used within an AuthProvider');
   return ctx;
+=======
+  const context = useContext(AuthContext);
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
 };
 
 interface AuthProviderProps {
   children: ReactNode;
 }
 
+<<<<<<< HEAD
 const USER_KEY = 'takaful_user';
 
 function readUser(): User | null {
@@ -52,17 +64,38 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   // Load user on mount (from either storage)
   useEffect(() => {
     setUser(readUser());
+=======
+export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
+  const [user, setUser] = useState<User | null>(null);
+
+  // Load user from localStorage on component mount
+  useEffect(() => {
+    const storedUser = localStorage.getItem('takaful_user');
+    if (storedUser) {
+      try {
+        setUser(JSON.parse(storedUser));
+      } catch (error) {
+        console.error('Error parsing stored user data:', error);
+        localStorage.removeItem('takaful_user');
+      }
+    }
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
   }, []);
 
   const login = (userData: User) => {
     setUser(userData);
+<<<<<<< HEAD
     // If tokens are in sessionStorage (rememberMe = false), keep user in sessionStorage too
     const target = sessionStorage.getItem('access_token') ? sessionStorage : localStorage;
     target.setItem(USER_KEY, JSON.stringify(userData));
+=======
+    localStorage.setItem('takaful_user', JSON.stringify(userData));
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
   };
 
   const logout = () => {
     setUser(null);
+<<<<<<< HEAD
     // Remove user + tokens from both storages for safety
     localStorage.removeItem(USER_KEY);
     sessionStorage.removeItem(USER_KEY);
@@ -70,6 +103,9 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     localStorage.removeItem('refresh_token');
     sessionStorage.removeItem('access_token');
     sessionStorage.removeItem('refresh_token');
+=======
+    localStorage.removeItem('takaful_user');
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
   };
 
   const value: AuthContextType = {
@@ -79,5 +115,13 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     isAuthenticated: !!user,
   };
 
+<<<<<<< HEAD
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+=======
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  );
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
 };

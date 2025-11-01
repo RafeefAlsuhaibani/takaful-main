@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 3000,
+<<<<<<< HEAD
     open: true,
   },
   define: {
@@ -13,3 +14,8 @@ export default defineConfig({
   },
 })
 
+=======
+    open: true
+  }
+})
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a

@@ -1,7 +1,11 @@
 import { X, Star, Heart, ArrowRight, ShoppingBag, MapPin, CalendarDays, Building } from 'lucide-react';
+<<<<<<< HEAD
 import { useState } from 'react';
 import { useToast } from '../../contexts/ToastContext';
 import { participationSuccessCopy } from '../../utils/notifyParticipationSuccess';
+=======
+import { useEffect, useState } from 'react';
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
 import ParticipationSuccessDialog from '../feedback/ParticipationSuccessDialog';
 import type { Service } from '../../types';
 import Modal from './Modal';
@@ -16,6 +20,7 @@ interface ServiceDialogProps {
 }
 
 export default function ServiceDialog({ service, open, onClose }: ServiceDialogProps) {
+<<<<<<< HEAD
   const { success } = useToast();
   const [showSuccessDialog, setShowSuccessDialog] = useState(false);
   
@@ -31,6 +36,25 @@ export default function ServiceDialog({ service, open, onClose }: ServiceDialogP
     }, 100);
     
     onClose(); // Close dialog first
+=======
+  const [showSuccessDialog, setShowSuccessDialog] = useState(false);
+  
+  // reset success when dialog is closed or service changes
+  useEffect(() => {
+    if (!open || !service) {
+      setShowSuccessDialog(false);
+    }
+  }, [open, service]);
+
+  if (!service) return null;
+
+  const details = service.details;
+
+  const handleJoinService = () => {
+    // Show success immediately and then close the main dialog
+    setShowSuccessDialog(true);
+    onClose && onClose();
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
   };
 
   const getStatusVariant = (status: string) => {
@@ -48,7 +72,11 @@ export default function ServiceDialog({ service, open, onClose }: ServiceDialogP
 
   return (
     <>
+<<<<<<< HEAD
       <Modal open={open} onClose={onClose} labelledById="service-title">
+=======
+      <Modal open={open} onClose={onClose} labelledById="service-title" lockTargetSelector="#app">
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
         <div className="p-6 md:p-8">
           {/* Header */}
           <div className="flex items-start justify-between mb-6 animate-slideUp">
@@ -89,13 +117,22 @@ export default function ServiceDialog({ service, open, onClose }: ServiceDialogP
           <div className="mb-6">
             <h2 className="text-lg font-bold text-gray-900 mb-3">وصف الخدمة</h2>
             <p className="text-gray-700 leading-8">
+<<<<<<< HEAD
               {details.summary}
+=======
+              {details?.summary ?? service.desc}
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
             </p>
           </div>
 
           {/* Meta Information */}
+<<<<<<< HEAD
           {details.meta && (
             <div className="mb-6 p-4 bg-gray-50 rounded-lg">
+=======
+          {details?.meta && (
+            <div className="mb-6">
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {details.meta.map((meta, index) => (
                   <div key={index} className="flex items-center gap-2 text-sm">
@@ -115,7 +152,11 @@ export default function ServiceDialog({ service, open, onClose }: ServiceDialogP
           <div className="border-t border-gray-100 mt-6"></div>
 
           {/* Target Audiences */}
+<<<<<<< HEAD
           {details.audiences && (
+=======
+          {details?.audiences && (
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
             <section className="mt-8 animate-fadeIn">
               <h2 className="text-lg font-bold text-gray-900 mb-3">الفئات المستهدفة</h2>
               <div className="flex flex-wrap gap-2">
@@ -131,7 +172,11 @@ export default function ServiceDialog({ service, open, onClose }: ServiceDialogP
           <div className="border-t border-gray-100 mt-6"></div>
 
           {/* Requirements */}
+<<<<<<< HEAD
           {details.requirements && (
+=======
+          {details?.requirements && (
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
             <section className="mt-8 animate-fadeIn">
               <h2 className="text-lg font-bold text-gray-900 mb-3">متطلبات التنفيذ</h2>
               <div className="space-y-3">
@@ -153,7 +198,11 @@ export default function ServiceDialog({ service, open, onClose }: ServiceDialogP
           <div className="border-t border-gray-100 mt-6"></div>
 
           {/* Volunteers Progress */}
+<<<<<<< HEAD
           {details.volunteers && (
+=======
+          {details?.volunteers && (
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
             <section className="mt-8 animate-fadeIn">
               <h2 className="text-lg font-bold text-gray-900 mb-3">عدد المتطوعين</h2>
               <ProgressBar 
@@ -185,7 +234,14 @@ export default function ServiceDialog({ service, open, onClose }: ServiceDialogP
       <ParticipationSuccessDialog
         type="service"
         isOpen={showSuccessDialog}
+<<<<<<< HEAD
         onClose={() => setShowSuccessDialog(false)}
+=======
+        onClose={() => {
+          setShowSuccessDialog(false);
+          onClose && onClose();
+        }}
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
       />
     </>
   );

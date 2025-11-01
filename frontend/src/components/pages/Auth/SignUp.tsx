@@ -1,5 +1,9 @@
 import { useState } from 'react';
+<<<<<<< HEAD
 import { useNavigate, Link } from 'react-router-dom';
+=======
+import { Link } from 'react-router-dom';
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
 import { HandHeart } from 'lucide-react';
 import Card from '../../ui/Card';
 import Input from '../../forms/Input';
@@ -7,9 +11,16 @@ import Select from '../../forms/Select';
 import Chip from '../../ui/Chip';
 import TagInput from '../../forms/TagInput';
 import Button from '../../ui/Button';
+<<<<<<< HEAD
 
 export default function SignUp() {
   const navigate = useNavigate();
+=======
+import { isValidEmail, validatePassword, isValidSaudiPhone, isValidSaudiNationalId } from '../../../utils/validation';
+
+export default function SignUp() {
+  // FIX: Remove unused imports after removing fake authentication
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
   const [formData, setFormData] = useState({
     fullName: '',
     nationalId: '',
@@ -48,12 +59,18 @@ export default function SignUp() {
 
     if (!formData.nationalId.trim()) {
       newErrors.nationalId = 'رقم الهوية مطلوب';
+<<<<<<< HEAD
     } else if (!/^\d{10}$/.test(formData.nationalId.replace(/\*/g, ''))) {
       newErrors.nationalId = 'رقم الهوية يجب أن يكون 10 أرقام';
+=======
+    } else if (!isValidSaudiNationalId(formData.nationalId)) {
+      newErrors.nationalId = 'رقم الهوية يجب أن يكون 10 أرقام صحيحة';
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
     }
 
     if (!formData.email) {
       newErrors.email = 'البريد الإلكتروني مطلوب';
+<<<<<<< HEAD
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = 'يرجى إدخال بريد إلكتروني صحيح';
     }
@@ -66,12 +83,30 @@ export default function SignUp() {
       if (!/^05\d{8}$/.test(normalized)) {
         newErrors.phone = 'رقم الجوال يجب أن يكون بصيغة 05XXXXXXXX (10 أرقام)';
       }
+=======
+    } else if (!isValidEmail(formData.email)) {
+      newErrors.email = 'يرجى إدخال بريد إلكتروني صحيح';
+    }
+
+    if (!formData.phone) {
+      newErrors.phone = 'رقم الجوال مطلوب';
+    } else if (!isValidSaudiPhone(formData.phone)) {
+      newErrors.phone = 'رقم الجوال يجب أن يبدأ بـ 5 ويحتوي على 9 أرقام';
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
     }
 
     if (!formData.password) {
       newErrors.password = 'كلمة السر مطلوبة';
+<<<<<<< HEAD
     } else if (formData.password.length < 8) {
       newErrors.password = 'كلمة السر يجب أن تكون 8 أحرف على الأقل';
+=======
+    } else {
+      const passwordValidation = validatePassword(formData.password);
+      if (!passwordValidation.isValid) {
+        newErrors.password = passwordValidation.error || 'كلمة السر غير صحيحة';
+      }
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
     }
 
     if (formData.password !== formData.confirmPassword) {
@@ -112,8 +147,45 @@ export default function SignUp() {
     return Object.keys(newErrors).length === 0;
   };
 
+<<<<<<< HEAD
   const handleInputChange = (field: string, value: string | boolean | string[]) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+=======
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!validateForm()) return;
+
+    setIsSubmitting(true);
+    
+    // FIX: Remove fake registration - should be handled by backend API
+    try {
+      // TODO: Replace with actual API call to backend
+      // const response = await fetch('/api/auth/register', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify(formData)
+      // });
+      
+      // For now, simulate API delay
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // FIX: Remove fake user creation - this should come from backend
+      console.log('Registration should be handled by backend API');
+      alert('إنشاء الحساب يجب أن يتم عبر الخادم الخلفي');
+      
+    } catch (error) {
+      console.error('Registration error:', error);
+      alert('حدث خطأ في إنشاء الحساب');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleInputChange = (field: string, value: string | boolean | string[]) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+    // Clear error when user starts typing
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: '' }));
     }
@@ -126,6 +198,7 @@ export default function SignUp() {
     handleInputChange('availableDays', newDays);
   };
 
+<<<<<<< HEAD
   // --- EDIT: show-only mask preview for national id (not used in input value)
   const maskNationalIdForDisplay = (value: string) => {
     const digits = value.replace(/\D/g, '');
@@ -203,6 +276,21 @@ export default function SignUp() {
     } finally {
       setIsSubmitting(false);
     }
+=======
+  const formatNationalId = (value: string) => {
+    const digits = value.replace(/\D/g, '');
+    if (digits.length <= 2) return digits;
+    return digits.slice(0, 2) + '*'.repeat(Math.min(digits.length - 2, 6)) + digits.slice(-2);
+  };
+
+  const formatPhone = (value: string) => {
+    const digits = value.replace(/\D/g, '');
+    if (digits.length === 0) return '';
+    if (digits.length <= 1) return `+966 ${digits}`;
+    if (digits.length <= 4) return `+966 ${digits.slice(1)}`;
+    if (digits.length <= 7) return `+966 ${digits.slice(1, 4)} ${digits.slice(4)}`;
+    return `+966 ${digits.slice(1, 4)} ${digits.slice(4, 7)} ${digits.slice(7, 9)}`;
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
   };
 
   return (
@@ -245,6 +333,7 @@ export default function SignUp() {
                 required
               />
 
+<<<<<<< HEAD
               {/* National ID: raw input + helper masked preview */}
               <Input
                 label="رقم الهوية"
@@ -262,6 +351,16 @@ export default function SignUp() {
                   سيظهر بشكل مقنّع في الواجهات العامة: {maskNationalIdForDisplay(formData.nationalId)}
                 </p>
               )}
+=======
+              <Input
+                label="رقم الهوية"
+                placeholder="11******"
+                value={formData.nationalId}
+                onChange={(e) => handleInputChange('nationalId', formatNationalId(e.target.value))}
+                error={errors.nationalId}
+                required
+              />
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
 
               <Input
                 type="email"
@@ -273,6 +372,7 @@ export default function SignUp() {
                 required
               />
 
+<<<<<<< HEAD
               {/* --- EDIT: Phone uses raw digits while typing (no masking/formatting) */}
               <Input
                 label="رقم الجوال"
@@ -290,6 +390,16 @@ export default function SignUp() {
                   سيتم إرساله محليًا: {normalizePhoneForBackend(formData.phone)} — والدولي: {toE164(normalizePhoneForBackend(formData.phone))}
                 </p>
               )}
+=======
+              <Input
+                label="رقم الجوال"
+                placeholder="+966 5* **** **"
+                value={formData.phone}
+                onChange={(e) => handleInputChange('phone', formatPhone(e.target.value))}
+                error={errors.phone}
+                required
+              />
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
 
               <Input
                 type="password"
@@ -364,12 +474,16 @@ export default function SignUp() {
                 placeholder="اختر المستوى التعليمي"
                 options={educationOptions}
                 value={formData.educationLevel}
+<<<<<<< HEAD
                 onChange={(e) =>
                   handleInputChange(
                     'educationLevel',
                     (e as any).target ? (e as any).target.value : (e as unknown as string)
                   )
                 }
+=======
+                onChange={(e) => handleInputChange('educationLevel', e.target.value)}
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
                 error={errors.educationLevel}
                 required
               />

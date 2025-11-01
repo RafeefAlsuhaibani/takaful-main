@@ -6,6 +6,7 @@ import Card from '../../ui/Card';
 import Input from '../../forms/Input';
 import Button from '../../ui/Button';
 
+<<<<<<< HEAD
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/v1';
 
 export default function SignIn() {
@@ -19,20 +20,48 @@ export default function SignIn() {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string>('');
+=======
+export default function SignIn() {
+  const navigate = useNavigate();
+  const { login } = useAuth();
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+    rememberMe: false
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
+<<<<<<< HEAD
     if (!formData.email) newErrors.email = 'البريد الإلكتروني مطلوب';
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'يرجى إدخال بريد إلكتروني صحيح';
     if (!formData.password) newErrors.password = 'كلمة السر مطلوبة';
     else if (formData.password.length < 6) newErrors.password = 'كلمة السر يجب أن تكون 6 أحرف على الأقل';
+=======
+
+    if (!formData.email) {
+      newErrors.email = 'البريد الإلكتروني مطلوب';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = 'يرجى إدخال بريد إلكتروني صحيح';
+    }
+
+    if (!formData.password) {
+      newErrors.password = 'كلمة السر مطلوبة';
+    } else if (formData.password.length < 6) {
+      newErrors.password = 'كلمة السر يجب أن تكون 6 أحرف على الأقل';
+    }
+
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+<<<<<<< HEAD
     setFormError('');
 
     if (!validateForm()) return;
@@ -108,12 +137,42 @@ export default function SignIn() {
     } finally {
       setIsSubmitting(false);
     }
+=======
+    
+    if (!validateForm()) return;
+
+    setIsSubmitting(true);
+    
+    // Simulate API call
+    setTimeout(() => {
+      // Extract name from email (for demo purposes)
+      const name = formData.email.split('@')[0];
+      
+      // Store user data
+      login({
+        name: name,
+        email: formData.email,
+        role: 'user'
+      });
+      
+      alert('تم تسجيل الدخول بنجاح');
+      navigate('/');
+      setIsSubmitting(false);
+    }, 1000);
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
   };
 
   const handleInputChange = (field: string, value: string | boolean) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+<<<<<<< HEAD
     if (errors[field]) setErrors(prev => ({ ...prev, [field]: '' }));
     if (formError) setFormError('');
+=======
+    // Clear error when user starts typing
+    if (errors[field]) {
+      setErrors(prev => ({ ...prev, [field]: '' }));
+    }
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
   };
 
   return (
@@ -122,16 +181,32 @@ export default function SignIn() {
       <section className="bg-gradient-to-b from-brand-700 via-brand-600 to-brand-500 text-white">
         <div className="max-w-6xl mx-auto px-4 py-10 md:py-12">
           <div className="flex items-center justify-end gap-3">
+<<<<<<< HEAD
             <h1 className="text-3xl md:text-4xl font-extrabold">نورتنا من جديد</h1>
             <HandHeart size={32} className="text-[#DFC775] flex-shrink-0" aria-hidden="true" />
           </div>
           <p className="mt-2 text-white/85 text-lg">معًا نحقق الأثر ونبني مجتمعًا أفضل.</p>
+=======
+            <h1 className="text-3xl md:text-4xl font-extrabold">
+              نورتنا من جديد
+            </h1>
+            <HandHeart 
+              size={32} 
+              className="text-[#DFC775] flex-shrink-0" 
+              aria-hidden="true"
+            />
+          </div>
+          <p className="mt-2 text-white/85 text-lg">
+            معًا نحقق الأثر ونبني مجتمعًا أفضل.
+          </p>
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
         </div>
       </section>
 
       {/* Sign In Form */}
       <div className="max-w-2xl mx-auto -mt-8 md:-mt-10 px-4">
         <Card className="rounded-3xl shadow-xl p-6 md:p-8 border border-gray-100 relative animate-fadeIn">
+<<<<<<< HEAD
           <div className="absolute inset-x-6 top-0 h-[2px] bg-[#DFC775]/40 rounded-full"></div>
           <h2 className="text-2xl font-bold text-gray-900 mb-4">تسجيل الدخول</h2>
 
@@ -140,6 +215,14 @@ export default function SignIn() {
               {formError}
             </div>
           )}
+=======
+          {/* Top border glow */}
+          <div className="absolute inset-x-6 top-0 h-[2px] bg-[#DFC775]/40 rounded-full"></div>
+          
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">
+            تسجيل الدخول
+          </h2>
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <Input
@@ -175,7 +258,16 @@ export default function SignIn() {
               </label>
             </div>
 
+<<<<<<< HEAD
             <Button type="submit" variant="outlineGold" className="w-full" disabled={isSubmitting}>
+=======
+            <Button
+              type="submit"
+              variant="outlineGold"
+              className="w-full"
+              disabled={isSubmitting}
+            >
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
               {isSubmitting ? 'جاري تسجيل الدخول...' : 'تسجيل الدخول'}
             </Button>
           </form>
@@ -183,8 +275,13 @@ export default function SignIn() {
           <div className="mt-6 text-center">
             <p className="text-sm text-gray-600">
               ليس لديك حساب؟{' '}
+<<<<<<< HEAD
               <Link
                 to="/signup"
+=======
+              <Link 
+                to="/signup" 
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
                 className="text-brand-600 hover:text-brand-700 font-medium transition-colors"
               >
                 تسجيل جديد ←

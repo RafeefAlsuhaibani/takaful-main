@@ -33,6 +33,10 @@ export const mockServices: HomeService[] = [
     title: "التطوع", 
     desc: "إدارة وتنظيم الأنشطة التطوعية في مجالات مختلفة.", 
     ctaLabel: "قدّم على التطوع", 
+<<<<<<< HEAD
     href: "/volunteer" 
+=======
+    href: "/volunteers" 
+>>>>>>> 996518641490e9264d5a93bfd853634fe014080a
   }
 ];
