@@ -1,0 +1,19 @@
+# --- Django / Python ---
+backend/venv/
+*.pyc
+__pycache__/
+db.sqlite3
+.env
+*.sqlite3
+
+# --- React / Node ---
+frontend/node_modules/
+frontend/.env
+npm-debug.log*
+yarn-error.log*
+
+# --- macOS ---
+.DS_Store
+
+# --- backups we made ---
+frontend/_extra/
